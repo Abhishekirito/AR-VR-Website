@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AltReality Club - Immersive Learning Through VR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="aurora-background"></div>
+    <div class="grid-overlay"></div>
+    <!-- Grid Lines Overlay -->
+    <div class="grid-lines"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">AR</div>
+                    <span class="logo-text">AltReality</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#events" class="nav-link">Events</a>
+                    <a href="#team" class="nav-link">Team</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="btn btn-primary hidden-mobile">Get Started</button>
+                    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <nav class="nav-mobile" id="mobileMenu">
+                <a href="#home" class="nav-link-mobile">Home</a>
+                <a href="#about" class="nav-link-mobile">About</a>
+                <a href="#events" class="nav-link-mobile">Events</a>
+                <a href="#team" class="nav-link-mobile">Team</a>
+                <button class="btn btn-primary" style="width: 100%;">Get Started</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content scroll-animate" data-animation="slide-right">
+                    <div class="hero-text">
+                        <h1 class="hero-title">Immersive learning through virtual reality</h1>
+                    </div>
+                    <p class="hero-description">Embracing the Unprecedented and Transformative Power of Virtual Reality to revolutionise and elevate School Education</p>
+                    <button class="btn btn-primary">Get Started →</button>
+                </div>
+                <div class="hero-image scroll-animate" data-animation="slide-left">
+                    <img src="arvr.jpg" alt="3d model">
+                </div>
+            </div>
+        </div>
+        <div class="decorative-blob blob-1"></div>
+        <div class="decorative-blob blob-2"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card glossy-card scroll-animate" data-animation="slide-up" data-delay="0">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Increased Immersion</h3>
+                    <p class="feature-description">Students can engage with educational content in a more immersive and interactive way, leading to better understanding and retention.</p>
+                </div>
+                <div class="feature-card glossy-card scroll-animate" data-animation="slide-up" data-delay="100">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Improved Engagement</h3>
+                    <p class="feature-description">VR creates a more engaging learning environment that captures students' attention and motivates them to participate actively.</p>
+                </div>
+                <div class="feature-card glossy-card scroll-animate" data-animation="slide-up" data-delay="200">
+                    <div class="feature-icon">📉</div>
+                    <h3 class="feature-title">Increase Cost-effective</h3>
+                    <p class="feature-description">Virtual reality reduces the need for physical resources and field trips, making education more cost-effective and accessible.</p>
+                </div>
+                <div class="feature-card glossy-card scroll-animate" data-animation="slide-up" data-delay="300">
+                    <div class="feature-icon">🔧</div>
+                    <h3 class="feature-title">Improve tech Readiness</h3>
+                    <p class="feature-description">Students develop essential digital skills and technological literacy needed for the modern workforce and future careers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title scroll-animate" data-animation="slide-up">About us</h2>
+            <p class="about-description scroll-animate" data-animation="slide-up">AltReality Club - Revolutionising VR Education with Innovative Hardware and Software Solutions for Engaging Learning Experiences</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card glossy-card scroll-animate" data-animation="slide-up" data-delay="0">
+                    <div class="stat-value"><span class="counter" data-target="23">0</span>%</div>
+                    <p class="stat-label">of VR schools in the United States report improved student engagement in the classroom</p>
+                    <div class="stat-bar"></div>
+                </div>
+                <div class="stat-card glossy-card scroll-animate" data-animation="slide-up" data-delay="100">
+                    <div class="stat-value"><span class="counter" data-target="36">0</span>%</div>
+                    <p class="stat-label">students who learned via VR performed better on assessments than those taught via traditional methods</p>
+                    <div class="stat-bar"></div>
+                </div>
+                <div class="stat-card glossy-card scroll-animate" data-animation="slide-up" data-delay="200">
+                    <div class="stat-value"><span class="counter" data-target="94">0</span>%</div>
+                    <p class="stat-label">of students believe that VR-based learning would improve their engagement</p>
+                    <div class="stat-bar"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="container">
+            <h2 class="section-title scroll-animate" data-animation="slide-up">Events</h2>
+
+            <!-- Current Event -->
+            <div class="current-event glossy-card scroll-animate" data-animation="slide-up">
+                <div class="event-grid">
+                    <div class="event-image">
+                        <img src="https://via.placeholder.com/500x400?text=VR+Summit" alt="VR Learning Summit">
+                        <div class="event-overlay"></div>
+                        <div class="event-badge">Featured Event</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">VR Learning Summit 2025</h3>
+                        <p class="event-description">Join us for the largest VR education conference featuring keynote speakers, hands-on workshops, and networking opportunities with educators and VR innovators.</p>
+                        
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-icon">📅</span>
+                                <span>November 15-17, 2025</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-icon">📍</span>
+                                <span>San Francisco, CA</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-icon">👥</span>
+                                <span>500+ educators</span>
+                            </div>
+                        </div>
+
+                        <div class="event-highlights">
+                            <div class="highlight">Live VR demonstrations</div>
+                            <div class="highlight">Expert workshops</div>
+                            <div class="highlight">Networking sessions</div>
+                            <div class="highlight">Product launches</div>
+                        </div>
+
+                        <button class="btn btn-primary" id="registerBtn" >Register Now →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Events -->
+            <div class="upcoming-events">
+                <h3 class="upcoming-title">Upcoming Events</h3>
+                <div class="upcoming-grid">
+                    <div class="upcoming-card glossy-card scroll-animate" data-animation="slide-up" data-delay="0">
+                        <div class="upcoming-image">
+                            <img src="https://via.placeholder.com/300x200?text=Workshop" alt="VR Classroom Workshop">
+                            <div class="upcoming-overlay"></div>
+                        </div>
+                        <div class="upcoming-body">
+                            <h4 class="upcoming-card-title">VR Classroom Workshop</h4>
+                            <div class="upcoming-info">
+                                <span>📅 Dec 5, 2025</span>
+                                <span>👥 50 attendees</span>
+                            </div>
+                            <button class="btn btn-secondary">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="upcoming-card glossy-card scroll-animate" data-animation="slide-up" data-delay="100">
+                        <div class="upcoming-image">
+                            <img src="https://via.placeholder.com/300x200?text=Webinar" alt="Educational Tech Webinar">
+                            <div class="upcoming-overlay"></div>
+                        </div>
+                        <div class="upcoming-body">
+                            <h4 class="upcoming-card-title">Educational Tech Webinar</h4>
+                            <div class="upcoming-info">
+                                <span>📅 Dec 12, 2025</span>
+                                <span>👥 200 attendees</span>
+                            </div>
+                            <button class="btn btn-secondary">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="upcoming-card glossy-card scroll-animate" data-animation="slide-up" data-delay="200">
+                        <div class="upcoming-image">
+                            <img src="https://via.placeholder.com/300x200?text=Meetup" alt="VR Developer Meetup">
+                            <div class="upcoming-overlay"></div>
+                        </div>
+                        <div class="upcoming-body">
+                            <h4 class="upcoming-card-title">VR Developer Meetup</h4>
+                            <div class="upcoming-info">
+                                <span>📅 Dec 19, 2025</span>
+                                <span>👥 75 attendees</span>
+                            </div>
+                            <button class="btn btn-secondary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <h2 class="section-title scroll-animate" data-animation="slide-up">Our Team</h2>
+            
+            <div class="carousel-wrapper">
+                <button class="carousel-btn carousel-prev" id="prevBtn" aria-label="Previous member">
+                    ←
+                </button>
+
+                <div class="carousel-container" id="carouselContainer">
+                    <!-- Team members will be inserted here by JavaScript -->
+                </div>
+
+                <button class="carousel-btn carousel-next" id="nextBtn" aria-label="Next member">
+                    →
+                </button>
+            </div>
+
+            <div class="carousel-indicators" id="indicators">
+                <!-- Indicators will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2 class="newsletter-title">Stay up to date with our newest updates and special offers!</h2>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" class="newsletter-input">
+                    <button class="btn btn-primary">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Section -->
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">AR</div>
+                        <span>AltReality</span>
+                    </div>
+                    <p class="footer-description">Bennett University's premier AR and VR club, exploring the future of immersive technology.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span>Bennett University, Greater Noida, UP 201310</span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            <a href="mailto:contact@altreality.club">contact@altreality.club</a>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <a href="tel:+919876543210">+91 98765 43210</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Follow Us -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">𝕏</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">▶</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 AltReality Club. All rights reserved.</p>
+                <div class="footer-links-bottom">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Registration Modal Popup -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container">
+            <button class="modal-close" id="closeBtn" aria-label="Close modal">
+                <span></span>
+                <span></span>
+            </button>
+            
+            <div class="modal-content">
+                <h2 class="modal-title">Register for VR Learning Summit</h2>
+                <p class="modal-subtitle">Join us for an immersive learning experience</p>
+                
+                <form class="registration-form" id="registrationForm">
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            class="form-input" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary modal-submit-btn">
+                        Register Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
