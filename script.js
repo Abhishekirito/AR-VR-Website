@@ -356,8 +356,9 @@ registrationForm.addEventListener("submit",async (e) => {
  const email = document.getElementById("email").value;
 
 
-  // ✅ Paste your own Google Apps Script Web App URL here
-  const scriptURL = "https://script.google.com/macros/s/PASTE_YOUR_URL_HERE/exec";
+  // Risks of exposing btw 
+  //  Paste your own Google Apps Script Web App URL here
+  const scriptURL = "https://script.google.com/macros/s/AKfycbyQbv36i8wOF1Qefl4HCs-fej_qHFmo169SgVOFpnk_Qmy68j6jyvRGzTwRqQILYZ8Z/exec";
 
   try {
     const response = await fetch(scriptURL, {
