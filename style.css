@@ -602,6 +602,12 @@ body {
   font-size: 0.875rem;
 }
 
+.logo-icon img {
+    width: 200%;       
+    height: 200%;       
+    object-fit: contain; 
+}
+
 .logo-text {
   font-size: 1.25rem;
   font-weight: bold;
@@ -2109,3 +2115,4 @@ body {
   }
 
 }
+
