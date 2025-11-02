@@ -349,22 +349,35 @@ document.addEventListener("keydown", (e) => {
   }
 })
 
-registrationForm.addEventListener("submit", (e) => {
+registrationForm.addEventListener("submit",async (e) => {
   e.preventDefault()
+ const fullName = document.getElementById("fullName").value;
+ const enrollment = document.getElementById("enrollment").value;
+ const email = document.getElementById("email").value;
 
-  const fullName = document.getElementById("fullName").value
-  const email = document.getElementById("email").value
 
-  // Log form data (replace with actual API call)
-  console.log("Registration submitted:", { fullName, email })
+  // ✅ Paste your own Google Apps Script Web App URL here
+  const scriptURL = "https://script.google.com/macros/s/PASTE_YOUR_URL_HERE/exec";
 
-  // Show success message (optional)
-  alert(`Thank you for registering, ${fullName}! We'll send details to ${email}`)
+  try {
+    const response = await fetch(scriptURL, {
+      method: "POST",
+      body: JSON.stringify({ fullName,enrollment, email }),
+      headers: { "Content-Type": "application/json" },
+    });
 
-  // Reset form and close modal
-  registrationForm.reset()
-  modalOverlay.classList.remove("active")
-  document.body.style.overflow = "auto"
+    if (response.ok) {
+      alert(`Thank you for registering, ${fullName}!`);
+      registrationForm.reset();
+      modalOverlay.classList.remove("active");
+      document.body.style.overflow = "auto";
+    } else {
+      alert("Submission failed. Please try again.");
+    }
+  } catch (err) {
+    console.error("Error:", err);
+    alert("Could not connect to Google Sheets. Please check your script URL.");
+  }
 })
 
 // ============================================
