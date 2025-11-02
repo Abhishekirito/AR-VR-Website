@@ -2,8 +2,6 @@
 
 ### 1️⃣ Clone or Download
 Clone this repository or download the project ZIP.
-
-git clone https://github.com/yourusername/vr-learning-summit.git
 Then open the project folder in VS Code or any code editor.
 
 2️⃣ Connect Your Google Sheet to SheetDB
@@ -24,7 +22,7 @@ Open script.js and scroll down to the Form Submission Logic section.
 
 You’ll find this line (around the end of the file):
 
-const scriptURL = "https://sheetdb.io/api/v1/z3n3wo5sx797z"; // your unique endpoint
+const scriptURL = "https://sheetdb.io/api/v1/XXXXXX"; // your unique endpoint
 🔹 Replace it with your own SheetDB API URL, e.g.:
 
 const scriptURL = "https://sheetdb.io/api/v1/abcd1234";
