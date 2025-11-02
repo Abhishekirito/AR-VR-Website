@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="aurora-background"></div>
-    <div class="grid-overlay"></div>
+    <!--<div class="grid-overlay"></div>-->
     <!-- Grid Lines Overlay -->
     <div class="grid-lines"></div>
 
@@ -24,7 +24,7 @@
                 <!-- Desktop Navigation -->
                 <nav class="nav-desktop">
                     <a href="#home" class="nav-link">Home</a>
-                    <a href="#about" class="nav-link">About</a>
+                    <a href="#about" class="nav-link">About Us</a>
                     <a href="#events" class="nav-link">Events</a>
                     <a href="#team" class="nav-link">Team</a>
                 </nav>
@@ -42,7 +42,7 @@
             <!-- Mobile Navigation Menu -->
             <nav class="nav-mobile" id="mobileMenu">
                 <a href="#home" class="nav-link-mobile">Home</a>
-                <a href="#about" class="nav-link-mobile">About</a>
+                <a href="#about" class="nav-link-mobile">About Us</a>
                 <a href="#events" class="nav-link-mobile">Events</a>
                 <a href="#team" class="nav-link-mobile">Team</a>
                 <button class="btn btn-primary" style="width: 100%;">Get Started</button>
@@ -52,22 +52,24 @@
 
     <!-- Hero Section -->
     <section class="hero" id="home">
+        <div class="hero-background">
+              <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.90/build/spline-viewer.js"></script>
+              <spline-viewer url="https://prod.spline.design/aynC3L6e5TgKi8Ss/scene.splinecode"></spline-viewer>
+              
+            </div>
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-content scroll-animate" data-animation="slide-right">
                     <div class="hero-text">
-                        <h1 class="hero-title">Immersive learning through virtual reality</h1>
+                        <h1 class="hero-title">Immersive learning <br>through virtual <br>reality</h1>
                     </div>
                     <p class="hero-description">Embracing the Unprecedented and Transformative Power of Virtual Reality to revolutionise and elevate School Education</p>
                     <button class="btn btn-primary">Get Started →</button>
                 </div>
-                <div class="hero-image scroll-animate" data-animation="slide-left">
-                    <img src="arvr.jpg" alt="3d model">
-                </div>
             </div>
         </div>
-        <div class="decorative-blob blob-1"></div>
-        <div class="decorative-blob blob-2"></div>
+        <!--<div class="hero-fade"></div>-->
+        
     </section>
 
     <!-- Features Section -->
@@ -168,9 +170,9 @@
                 </div>
             </div>
 
-            <!-- Upcoming Events -->
+            <!-- Past Events -->
             <div class="upcoming-events">
-                <h3 class="upcoming-title">Upcoming Events</h3>
+                <h3 class="upcoming-title">Past Events</h3>
                 <div class="upcoming-grid">
                     <div class="upcoming-card glossy-card scroll-animate" data-animation="slide-up" data-delay="0">
                         <div class="upcoming-image">
@@ -269,17 +271,17 @@
                         <div class="logo-icon">AR</div>
                         <span>AltReality</span>
                     </div>
-                    <p class="footer-description">Bennett University's premier AR and VR club, exploring the future of immersive technology.</p>
+                    <p class="footer-description">Bennett University's AR and VR club, exploring the future of immersive technology.</p>
                 </div>
 
                 <!-- Quick Links -->
                 <div class="footer-section">
                     <h3 class="footer-title">Quick Links</h3>
                     <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
                         <li><a href="#about">About Us</a></li>
                         <li><a href="#events">Events</a></li>
                         <li><a href="#team">Team</a></li>
-                        <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
 
@@ -306,8 +308,7 @@
                 <div class="footer-section">
                     <h3 class="footer-title">Follow Us</h3>
                     <div class="social-links">
-                        <a href="#" class="social-icon">f</a>
-                        <a href="#" class="social-icon">𝕏</a>
+                        <a href="#" class="social-icon">G</a>
                         <a href="#" class="social-icon">📷</a>
                         <a href="#" class="social-icon">in</a>
                         <a href="#" class="social-icon">▶</a>
@@ -338,7 +339,7 @@
                 <h2 class="modal-title">Register for VR Learning Summit</h2>
                 <p class="modal-subtitle">Join us for an immersive learning experience</p>
                 
-                <form class="registration-form" id="registrationForm">
+                <form class="registration-form" id="registrationForm" method="post" >
                     <div class="form-group">
                         <label for="fullName" class="form-label">Full Name</label>
                         <input 
@@ -350,6 +351,19 @@
                             required
                         >
                     </div>
+
+                    <div class="form-group">
+                      <label for="enrollment" class="form-label">Enrollment Number</label>
+                      <input 
+                        type="text" 
+                        id="enrollment" 
+                        name="enrollment" 
+                        class="form-input" 
+                        placeholder="Enter your enrollment number" 
+                        required
+                      >
+                    </div>
+
 
                     <div class="form-group">
                         <label for="email" class="form-label">Email Address</label>
@@ -371,6 +385,31 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Success Modal Popup with glassmorphism theme -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-modal">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title">Registration Successful!</h2>
+            <p class="success-message" id="successMessage">Thank you for registering for our event.</p>
+            <button class="btn btn-primary success-btn" id="successCloseBtn">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Registeration failed Modal -->
+    <div class="error-overlay" id="errorOverlay">
+        <div class="error-modal">
+            <div class="error-icon">⚠</div>
+            <h2 class="error-title">Registration Failed</h2>
+            <p class="error-message" id="errorMessage">registeration failed for this event.</p>
+            <button class="btn btn-primary error-btn" id="errorCloseBtn">
+                Close
+            </button>
+        </div>
+    </div>
+
+
+    <script src="scriptv1.js"></script>
 </body>
 </html>
