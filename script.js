@@ -315,57 +315,140 @@ function updateBackgroundOnScroll() {
 
 window.addEventListener("scroll", updateBackgroundOnScroll, { passive: true })
 
-
 // ============================================
-// REGISTRATION MODAL
+// REGISTRATION MODAL & GOOGLE SHEETS INTEGRATION
 // ============================================
 
-const registerBtn = document.getElementById("registerBtn")
-const modalOverlay = document.getElementById("modalOverlay")
-const closeBtn = document.getElementById("closeBtn")
-const registrationForm = document.getElementById("registrationForm")
+// 👉 Replace with your deployed Google Apps Script Web App URL
+
+
+// DOM elements
+const registerBtn = document.getElementById("registerBtn");
+const modalOverlay = document.getElementById("modalOverlay");
+const closeBtn = document.getElementById("closeBtn");
+const registrationForm = document.getElementById("registrationForm");
+const successOverlay = document.getElementById("successOverlay");
+const errorOverlay = document.getElementById("errorOverlay");
+const successCloseBtn = document.getElementById("successCloseBtn");
+const errorCloseBtn = document.getElementById("errorCloseBtn");
+const submitBtn = document.querySelector(".modal-submit-btn");
+
+// =====================
+// Modal Open / Close Logic
+// =====================
 
 registerBtn.addEventListener("click", () => {
-  modalOverlay.classList.add("active")
-  document.body.style.overflow = "hidden" // Prevent scrolling
-})
+  modalOverlay.classList.add("active");
+  document.body.style.overflow = "hidden";
+});
 
 closeBtn.addEventListener("click", () => {
-  modalOverlay.classList.remove("active")
-  document.body.style.overflow = "auto" // Re-enable scrolling
-})
+  modalOverlay.classList.remove("active");
+  document.body.style.overflow = "auto";
+});
 
 modalOverlay.addEventListener("click", (e) => {
   if (e.target === modalOverlay) {
-    modalOverlay.classList.remove("active")
-    document.body.style.overflow = "auto"
+    modalOverlay.classList.remove("active");
+    document.body.style.overflow = "auto";
   }
-})
+});
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && modalOverlay.classList.contains("active")) {
-    modalOverlay.classList.remove("active")
-    document.body.style.overflow = "auto"
+    modalOverlay.classList.remove("active");
+    document.body.style.overflow = "auto";
   }
-})
+});
 
-registrationForm.addEventListener("submit", (e) => {
-  e.preventDefault()
+// Success & Error modal close handlers
+successCloseBtn.addEventListener("click", () => {
+  successOverlay.classList.remove("active");
+  document.body.style.overflow = "auto";
+});
 
-  const fullName = document.getElementById("fullName").value
-  const email = document.getElementById("email").value
+errorCloseBtn.addEventListener("click", () => {
+  errorOverlay.classList.remove("active");
+  document.body.style.overflow = "auto";
+});
 
-  // Log form data (replace with actual API call)
-  console.log("Registration submitted:", { fullName, email })
+successOverlay.addEventListener("click", (e) => {
+  if (e.target === successOverlay) {
+    successOverlay.classList.remove("active");
+    document.body.style.overflow = "auto";
+  }
+});
 
-  // Show success message (optional)
-  alert(`Thank you for registering, ${fullName}! We'll send details to ${email}`)
+errorOverlay.addEventListener("click", (e) => {
+  if (e.target === errorOverlay) {
+    errorOverlay.classList.remove("active");
+    document.body.style.overflow = "auto";
+  }
+});
 
-  // Reset form and close modal
-  registrationForm.reset()
-  modalOverlay.classList.remove("active")
-  document.body.style.overflow = "auto"
-})
+// =====================
+// Form Submission Logic
+// =====================
+registrationForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  // Show loading state
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Registering...";
+
+  const data = {
+    fullName: document.getElementById("fullName").value,
+    enrollment: document.getElementById("enrollment").value,
+    email: document.getElementById("email").value,
+  };
+
+  const scriptURL = "https://sheetdb.io/api/v1/z3n3wo5sx797z"; // your unique endpoint
+
+  try {
+    const res = await fetch(scriptURL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: data }),
+    });
+
+    if (res.ok) {
+      showSuccessModal(data.fullName);
+    } else {
+      showErrorModal("Failed to submit data.");
+    }
+  } catch (err) {
+    console.error(err);
+    showErrorModal("Network or connection error.");
+  }
+});
+
+
+// =====================
+// Success / Error Modals
+// =====================
+
+function showSuccessModal(fullName) {
+  modalOverlay.classList.remove("active");
+  document.body.style.overflow = "hidden";
+
+  const successMessage = document.getElementById("successMessage");
+  successMessage.textContent = `Thank you, ${fullName}! Your registration was successful.`;
+
+  successOverlay.classList.add("active");
+  registrationForm.reset();
+}
+
+function showErrorModal(message) {
+  modalOverlay.classList.remove("active");
+  document.body.style.overflow = "hidden";
+
+  const errorMessage = document.getElementById("errorMessage");
+  errorMessage.textContent = message;
+
+  errorOverlay.classList.add("active");
+}
+
+
 
 // ============================================
 // INITIALIZATION
@@ -374,3 +457,6 @@ registrationForm.addEventListener("submit", (e) => {
 document.addEventListener("DOMContentLoaded", () => {
   initCarousel()
 })
+
+
+
