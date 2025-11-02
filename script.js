@@ -401,8 +401,8 @@ registrationForm.addEventListener("submit", async (e) => {
     enrollment: document.getElementById("enrollment").value,
     email: document.getElementById("email").value,
   };
-
-  const scriptURL = "https://sheetdb.io/api/v1/z3n3wo5sx797z"; // your unique endpoint
+//will be putoong the api at project completion
+  const scriptURL = "https://sheetdb.io/api/v1/XXXXXXX"; // your unique endpoint
 
   try {
     const res = await fetch(scriptURL, {
@@ -457,6 +457,7 @@ function showErrorModal(message) {
 document.addEventListener("DOMContentLoaded", () => {
   initCarousel()
 })
+
 
 
 
