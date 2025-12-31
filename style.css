@@ -469,6 +469,10 @@ html {
   }
 }
 
+/* Optimize Performance */
+.scroll-animate, .glossy-card, .team-member, .hero-title {
+  will-change: transform, opacity;
+}
 
 body {
   width: 100%;
@@ -480,6 +484,8 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
+  /* Use hardware acceleration */
+  transform: translateZ(0);
 }
 
 /* Updated grid lines to be thinner (10px) and white */
@@ -594,7 +600,6 @@ body {
   width: 2rem;
   height: 2rem;
   border-radius: 0.5rem;
-  background: linear-gradient(135deg, #3b82f6, #7c3aed);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -655,9 +660,7 @@ body {
 }
 
 
-.hamburger:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
+
 
 .hamburger span {
   width: 1.5rem;
@@ -667,7 +670,8 @@ body {
 }
 
 .hamburger.active span:nth-child(1) {
-  transform: rotate(45deg) translate(0.5rem, 0.5rem);
+  
+  transform: rotate(42deg) translateY(0.7rem) ;
 }
 
 .hamburger.active span:nth-child(2) {
@@ -675,7 +679,8 @@ body {
 }
 
 .hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(0.5rem, -0.5rem);
+  
+  transform: rotate(-42deg) translateY(-0.7rem) ;
 }
 
 /* Mobile Navigation */
@@ -844,7 +849,8 @@ body {
 }
 
 .hero-title {
-  font-size: 1.875rem;
+  font-family:Arial, Helvetica, sans-serif;
+  font-size: 40px;
   font-weight: bold;
   line-height: 1.2;
   margin-bottom: 1rem;
@@ -958,7 +964,7 @@ body {
 .stat-value {
   font-size: 2rem;
   font-weight: bold;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  background: linear-gradient(135deg, white,var(--primary), var(--secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -971,7 +977,7 @@ body {
 
 .stat-bar {
   height: 0.25rem;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  background: linear-gradient(135deg, white,var(--primary), var(--secondary));
   border-radius: 9999px;
   transform-origin: left;
   transition: transform 0.3s ease;
@@ -1220,20 +1226,24 @@ body {
 }
 
 .carousel-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  overflow: hidden;
-  padding: 2rem 0;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 2rem;
+    padding: 2rem;
 }
 
-
-
 .team-member {
-  flex-shrink: 0;
-  /* Updated transition for smooth scroll animation */
-  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    scroll-snap-align: center;
+    flex: 0 0 100%; /* Show one at a time on mobile */
+    max-width: 400px;
+}
+
+/* Hide scrollbar but keep functionality */
+.carousel-container::-webkit-scrollbar {
+    display: none;
 }
 
 .team-member.center {
@@ -2115,4 +2125,3 @@ body {
   }
 
 }
-
