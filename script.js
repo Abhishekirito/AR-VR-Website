@@ -74,42 +74,35 @@ document.querySelectorAll(".nav-link-mobile").forEach((link) => {
 })
 
 // ============================================
-// CAROUSEL FUNCTIONALITY
+// TEAM CAROUSEL LOGIC
 // ============================================
 
-let currentIndex = 0
-let isScrolling = false
+const carouselContainer = document.getElementById("carouselContainer");
+const indicatorsContainer = document.getElementById("indicators");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
 
-const carouselContainer = document.getElementById("carouselContainer")
-const prevBtn = document.getElementById("prevBtn")
-const nextBtn = document.getElementById("nextBtn")
-const indicatorsContainer = document.getElementById("indicators")
+let currentIndex = 0;
 
-// Initialize carousel
 function initCarousel() {
-  renderTeamMembers()
-  renderIndicators()
+    // 1. Render all members ONCE to avoid DOM thrashing
+    carouselContainer.innerHTML = "";
+    teamMembers.forEach((member, index) => {
+        const memberEl = createTeamMemberElement(member, index);
+        carouselContainer.appendChild(memberEl);
+    });
+
+    renderIndicators();
+    setupIntersectionObserver();
 }
 
-function renderTeamMembers() {
-  carouselContainer.innerHTML = ""
+function createTeamMemberElement(member, index) {
+    const div = document.createElement("div");
+    // Initial class is side; observer will fix this
+    div.className = `team-member side`; 
+    div.dataset.index = index;
 
-  // Show 3 members: previous, current, next
-  for (let i = -1; i < 2; i++) {
-    const index = (currentIndex + i + teamMembers.length) % teamMembers.length
-    const member = teamMembers[index]
-    const position = i
-
-    const memberEl = createTeamMemberElement(member, position)
-    carouselContainer.appendChild(memberEl)
-  }
-}
-
-function createTeamMemberElement(member, position) {
-  const div = document.createElement("div")
-  div.className = `team-member ${position === 0 ? "center" : "side"}`
-
-  div.innerHTML = `
+    div.innerHTML = `
         <div class="glossy-card team-card">
             <div class="team-avatar ${member.avatarGradient}">
                 ${member.initials}
@@ -118,84 +111,77 @@ function createTeamMemberElement(member, position) {
             <div class="team-role">${member.role}</div>
             <p class="team-description">${member.description}</p>
             <div class="team-socials">
-                <button class="social-btn linkedin" title="LinkedIn">in</button>
-                <button class="social-btn dribbble" title="Dribbble">🎨</button>
-                <button class="social-btn mail" title="Email">✉</button>
+                <button class="social-btn linkedin">in</button>
+                <button class="social-btn dribbble">🎨</button>
+                <button class="social-btn mail">✉</button>
             </div>
         </div>
-    `
-
-  return div
+    `;
+    return div;
 }
 
 function renderIndicators() {
-  indicatorsContainer.innerHTML = ""
-
-  teamMembers.forEach((_, index) => {
-    const btn = document.createElement("button")
-    btn.className = `indicator ${index === currentIndex ? "active" : ""}`
-    btn.addEventListener("click", () => goToMember(index))
-    indicatorsContainer.appendChild(btn)
-  })
+    indicatorsContainer.innerHTML = "";
+    teamMembers.forEach((_, index) => {
+        const btn = document.createElement("button");
+        btn.className = `indicator ${index === currentIndex ? "active" : ""}`;
+        btn.onclick = () => goToMember(index);
+        indicatorsContainer.appendChild(btn);
+    });
 }
 
-/* Updated carousel animation with smooth horizontal scroll effect */
+// Logic: Use native scrollBy for lag-free movement
 function smoothScroll(direction) {
-  if (isScrolling) return
-
-  isScrolling = true
-
-  const newIndex =
-    direction === "next"
-      ? (currentIndex + 1) % teamMembers.length
-      : (currentIndex - 1 + teamMembers.length) % teamMembers.length
-
-  animateToIndex(currentIndex, newIndex, direction)
-}
-
-function animateToIndex(start, target, direction) {
-  const duration = 700 // milliseconds
-  const startTime = Date.now()
-
-  const animate = () => {
-    const elapsed = Date.now() - startTime
-    const progress = Math.min(elapsed / duration, 1)
-
-    // Easing function: cubic-bezier(0.34, 1.56, 0.64, 1) for smooth scroll
-    const easeOutElastic = (t) => {
-      const c5 = (2 * Math.PI) / 4.5
-      return t === 0 ? 0 : t === 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * c5) + 1
-    }
-
-    const easedProgress = easeOutElastic(progress)
-    const currentValue = start + (target - start) * easedProgress
-    currentIndex = Math.round(currentValue)
-
-    renderTeamMembers()
-    renderIndicators()
-
-    if (progress < 1) {
-      requestAnimationFrame(animate)
+    const cardWidth = carouselContainer.querySelector('.team-member').offsetWidth + 20;
+    if (direction === "next") {
+        carouselContainer.scrollBy({ left: cardWidth, behavior: 'smooth' });
     } else {
-      currentIndex = target
-      isScrolling = false
-      renderTeamMembers()
-      renderIndicators()
+        carouselContainer.scrollBy({ left: -cardWidth, behavior: 'smooth' });
     }
-  }
-
-  requestAnimationFrame(animate)
 }
 
 function goToMember(index) {
-  if (index !== currentIndex && !isScrolling) {
-    const direction = index > currentIndex ? "next" : "prev"
-    animateToIndex(currentIndex, index, direction)
-  }
+    const cards = carouselContainer.querySelectorAll('.team-member');
+    const targetCard = cards[index];
+    if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
 }
 
-prevBtn.addEventListener("click", () => smoothScroll("prev"))
-nextBtn.addEventListener("click", () => smoothScroll("next"))
+// Performance Logic: Use an observer to update indicators and "center" classes
+function setupIntersectionObserver() {
+    const options = {
+        root: carouselContainer,
+        threshold: 0.6 // Card must be 60% visible to be "active"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            const index = parseInt(entry.target.dataset.index);
+            const dots = indicatorsContainer.querySelectorAll('.indicator');
+
+            if (entry.isIntersecting) {
+                currentIndex = index;
+                entry.target.classList.add('center');
+                entry.target.classList.remove('side');
+                
+                // Update dots
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+            } else {
+                entry.target.classList.add('side');
+                entry.target.classList.remove('center');
+            }
+        });
+    }, options);
+
+    carouselContainer.querySelectorAll('.team-member').forEach(card => observer.observe(card));
+}
+
+// Event Listeners
+prevBtn.addEventListener("click", () => smoothScroll("prev"));
+nextBtn.addEventListener("click", () => smoothScroll("next"));
 
 // ============================================
 // SCROLL ANIMATIONS
@@ -283,37 +269,16 @@ document.querySelectorAll(".stat-card").forEach((card) => {
 })
 
 /* Added scroll-based background transition to white at footer */
-function updateBackgroundOnScroll() {
-  const footer = document.querySelector(".footer")
-  const body = document.body
-
-  if (!footer) return
-
-  const footerRect = footer.getBoundingClientRect()
-  const windowHeight = window.innerHeight
-
-  // Calculate how close we are to the footer (0 to 1)
-  const distanceToFooter = footerRect.top - windowHeight
-  const scrollProgress = Math.max(0, Math.min(1, 1 - distanceToFooter / windowHeight))
-
-  // Transition background from gradient to white
-  if (scrollProgress > 0) {
-    const gradientStart = `radial-gradient(circle at 0% 100%, #00d4ff 0%, #0066ff 20%, #6600ff 40%, #1a0033 60%, #000000 100%)`
-    const whiteGradient = `radial-gradient(circle at 0% 100%, #ffffff 0%, #ffffff 100%)`
-
-    
-
-    // Simpler approach: adjust the background color based on scroll
-    body.style.backgroundImage = `radial-gradient(circle at 0% 100%, 
-      hsl(186, 100%, ${50 - scrollProgress * 50}%), 
-      hsl(217, 100%, ${33 - scrollProgress * 33}%), 
-      hsl(270, 100%, ${40 - scrollProgress * 40}%), 
-      hsl(270, 100%, ${10 - scrollProgress * 10}%), 
-      hsl(0, 0%, ${scrollProgress * 100}%))`
+let tick = false;
+window.addEventListener("scroll", () => {
+  if (!tick) {
+    window.requestAnimationFrame(() => {
+      updateBackgroundOnScroll();
+      tick = false;
+    });
+    tick = true;
   }
-}
-
-window.addEventListener("scroll", updateBackgroundOnScroll, { passive: true })
+}, { passive: true });
 
 // ============================================
 // REGISTRATION MODAL & GOOGLE SHEETS INTEGRATION
@@ -401,8 +366,8 @@ registrationForm.addEventListener("submit", async (e) => {
     enrollment: document.getElementById("enrollment").value,
     email: document.getElementById("email").value,
   };
-//will be putoong the api at project completion
-  const scriptURL = "https://sheetdb.io/api/v1/XXXXXXX"; // your unique endpoint
+
+  const scriptURL = "https://sheetdb.io/api/v1/z3n3wo5sx797"; // your unique endpoint place small z
 
   try {
     const res = await fetch(scriptURL, {
@@ -449,6 +414,22 @@ function showErrorModal(message) {
 }
 
 
+// Pause Spline when Off-Screen
+
+const spline = document.querySelector('spline-viewer');
+const splineObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      spline.play(); // Or leave default
+    } else {
+      spline.pause(); // Stops the 3D engine from drawing
+    }
+  });
+}, { threshold: 0.1 });
+
+splineObserver.observe(document.getElementById('home'));
+
+
 
 // ============================================
 // INITIALIZATION
@@ -457,7 +438,6 @@ function showErrorModal(message) {
 document.addEventListener("DOMContentLoaded", () => {
   initCarousel()
 })
-
 
 
 
