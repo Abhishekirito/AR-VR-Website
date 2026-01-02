@@ -861,7 +861,7 @@ body {
   font-size: 1rem;
   color: var(--text-secondary);
   margin-bottom: 1.5rem;
-  max-width: 28rem;
+  max-width: 35rem;
 }
 
 
@@ -878,7 +878,7 @@ body {
 
 .features-grid {
   margin-top: 60px;
-  margin-bottom: -50px;
+  margin-bottom: 0px;
   display: grid;
   gap: 1.5rem;
   grid-template-columns: 1fr;
@@ -910,6 +910,12 @@ body {
   color: var(--text-secondary);
 }
 
+.feature-description:hover {
+  color:#ffffff;
+}
+
+
+
 
 
 /* ============================================
@@ -917,11 +923,10 @@ body {
    ============================================ */
 
 .about {
+  
   padding: 4rem 0;
   background: transparent;
 }
-
-
 
 .section-title {
   font-size: 1.875rem;
@@ -937,9 +942,100 @@ body {
   transition: color 0.3s ease;
 }
 
-
 .about-description:hover {
   color: var(--text-primary);
+}
+
+/* Added new about cards styling for Who We Are, Our Vision, Our Mission */
+.about-intro {
+  margin-bottom: 3rem;
+}
+
+.about-cards-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+ 
+}
+
+.about-card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.about-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.about-icon {
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(124, 58, 237, 0.3));
+  border-radius: 0.75rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.about-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.about-card-content {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.about-card-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.about-card:hover {
+
+  transform: translateY(-8px);
+  border-color: var(--white-30);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.2), 0 20px 48px
+    rgba(59, 130, 246, 0.4);
+}
+
+.about-card:hover .about-card-content {
+  color: var(--text-primary);
+}
+
+.about-card:hover .about-card-accent {
+  transform: scaleX(1);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
+  }
 }
 
 .stats-grid {
@@ -958,13 +1054,18 @@ body {
 }
 
 .stat-card:hover {
+  font-color:#ffffff;
   transform: scale(1.05);
+}
+
+.stat-label:hover {
+  color:#ffffff;
 }
 
 .stat-value {
   font-size: 2rem;
   font-weight: bold;
-  background: linear-gradient(135deg, white,var(--primary), var(--secondary));
+  background: linear-gradient(135deg, white, var(--primary), var(--secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -977,7 +1078,7 @@ body {
 
 .stat-bar {
   height: 0.25rem;
-  background: linear-gradient(135deg, white,var(--primary), var(--secondary));
+  background: linear-gradient(135deg, white, var(--primary), var(--secondary));
   border-radius: 9999px;
   transform-origin: left;
   transition: transform 0.3s ease;
@@ -1057,11 +1158,10 @@ body {
   transition: color 0.3s ease;
 }
 
-
-
-.current-event:hover .event-title {
-  color: var(--primary);
+.current-event:hover .event-description {
+  color: #ffffff;
 }
+
 
 .event-description {
   font-size: 0.875rem;
@@ -1088,7 +1188,7 @@ body {
 }
 
 .current-event:hover .event-detail {
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 .detail-icon {
@@ -1194,8 +1294,8 @@ body {
 
 
 
-.upcoming-card:hover .upcoming-card-title {
-  color: var(--primary);
+.upcoming-card:hover .upcoming-info {
+  color: #ffffff;
 }
 
 .upcoming-info {
@@ -1234,6 +1334,7 @@ body {
     gap: 2rem;
     padding: 2rem;
 }
+
 
 .team-member {
     scroll-snap-align: center;
@@ -1764,6 +1865,28 @@ body {
 
 .hidden-mobile {
   display: none;
+}
+
+ @media (max-width: 480px) {
+
+.hero-grid {
+    padding-top: 55%;
+  }
+
+.hero-subtitle {
+    font-size: 0.875rem;
+  }
+
+  .hero-title {
+    font-size: 3.1rem;
+  }
+
+  .hero-description {
+    max-width: 25rem;
+    font-size: 1.125rem;
+  }  
+  
+
 }
 
 /* ============================================
