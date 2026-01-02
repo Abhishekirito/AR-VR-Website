@@ -5,7 +5,7 @@
 const teamMembers = [
   {
     id: 1,
-    name: "Priya Patel",
+    name: "Aditya",
     role: "Vice President",
     description: "Passionate about AR development and user experience design",
     initials: "PP",
@@ -13,7 +13,7 @@ const teamMembers = [
   },
   {
     id: 2,
-    name: "Rohan Kumar",
+    name: "Abhishek Ranjan",
     role: "Technical Head",
     description: "VR developer with expertise in Unity and Unreal Engine",
     initials: "RK",
@@ -21,8 +21,8 @@ const teamMembers = [
   },
   {
     id: 3,
-    name: "Ananya Singh",
-    role: "Events Coordinator",
+    name: "Harshit",
+    role: "Research & Development Head",
     description: "Organizing amazing events and workshops for the community",
     initials: "AS",
     avatarGradient: "bg-gradient-to-br from-purple-400 to-pink-500",
@@ -429,8 +429,7 @@ const splineObserver = new IntersectionObserver((entries) => {
 
 splineObserver.observe(document.getElementById('home'));
 
-
-
+     
 // ============================================
 // INITIALIZATION
 // ============================================
